@@ -779,8 +779,6 @@ html[data-theme="oscuro"] .sidebar { background: var(--surface-2); }
     line-height: 1.5;
 }
 .cv-footer .mono-inline { color: var(--blue-strong); font-weight: 700; margin-right: 0.15rem; }
-.footer-note { color: var(--muted); }
-.footer-note strong { color: var(--text-secondary); }
 
 /* ---------- Movimiento con permiso ---------- */
 .js .reveal {
