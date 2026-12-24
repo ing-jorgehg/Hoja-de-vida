@@ -1,126 +1,356 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <title>Hoja de Vida</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hoja de vida de Jorge Herrera, desarrollador Full Stack y estudiante de Ingeniería de Sistemas. Experiencia en desarrollo web, APIs, datos y accesibilidad.">
+    <meta name="theme-color" content="#145FEE">
+    <title>Jorge Herrera — Desarrollador Full Stack</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000C24'/%3E%3Ctext x='32' y='43' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%2355D6FF'%3EJH%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="styles.css">
+    <script>
+        (function () {
+            try {
+                var guardado = localStorage.getItem("jh-tema");
+                var oscuro = guardado ? guardado === "oscuro" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (oscuro) document.documentElement.setAttribute("data-theme", "oscuro");
+            } catch (e) {}
+        })();
+    </script>
 </head>
-
 <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
-    <div class="hoja">
-        <header class="encabezado">
-            <img src="perfil.png" alt="Foto personal" class="rounded-circle">
-            <h1>Jorge Herrera</h1>
-            <p>Estudiante de Ingeniería de Sistemas</p>
-        </header>
+    <div class="toolbar" role="toolbar" aria-label="Herramientas de la hoja de vida">
+        <button id="btnTema" class="tool-btn" type="button" aria-label="Cambiar tema de color" title="Cambiar tema">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i>
+            <span class="tool-label">Tema</span>
+        </button>
+        <button id="btnImprimir" class="tool-btn tool-btn-primary" type="button" aria-label="Guardar como PDF o imprimir" title="Guardar como PDF">
+            <i class="bi bi-printer" aria-hidden="true"></i>
+            <span class="tool-label">Guardar PDF</span>
+        </button>
+    </div>
 
-        <hr>
+    <div class="cv" id="contenido">
+        <header class="hero">
+            <svg class="hero-arcs" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="520" cy="600" r="180" opacity=".55"/>
+                    <circle cx="520" cy="600" r="260" opacity=".42"/>
+                    <circle cx="520" cy="600" r="340" opacity=".32"/>
+                    <circle cx="520" cy="600" r="420" opacity=".24"/>
+                    <circle cx="520" cy="600" r="500" opacity=".17"/>
+                    <circle cx="520" cy="600" r="580" opacity=".11"/>
+                </g>
+                <g class="hero-arcs-cyan" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="520" cy="600" r="220" opacity=".5"/>
+                    <circle cx="520" cy="600" r="380" opacity=".35"/>
+                    <circle cx="520" cy="600" r="540" opacity=".22"/>
+                </g>
+            </svg>
 
-        <div class="row">
-            <div class="col-md-4">
-                <section class="seccion">
-                    <h2>Información personal</h2>
-                    <p><strong>Nombre:</strong> Jorge Ivan Herrera Garcia</p>
-                    <p><strong>Fecha de nacimiento:</strong> 30/06/2006</p>
-                    <p><strong>Teléfono:</strong> 3046729935</p>
-                    <p><strong>Correo:</strong> <a href="mailto:jorgeherrerag30@gmail.com" target="_blank">jorgeherrerag30@gmail.com</a></p>
-                    <p><strong>Ciudad:</strong> Valledupar, Cesar</p>
-                    <p><strong>Perfil:</strong> <a href="https://github.com/ing-jorgehg" target="_blank">GitHub</a></p>
-                </section>
+            <div class="hero-main">
+                <div class="avatar-wrap">
+                    <span class="avatar-ring" aria-hidden="true"></span>
+                    <img src="img/perfil.png" alt="Fotografía de Jorge Herrera" class="avatar" width="144" height="144">
+                </div>
 
-                <section class="seccion">
-                    <h2>Habilidades</h2>
-                    <p>
-                        <span class="badge text-bg-success">HTML</span>
-                        <span class="badge text-bg-success">CSS</span>
-                        <span class="badge text-bg-success">Java</span>
-                        <span class="badge text-bg-success">SQL</span>
-                        <span class="badge text-bg-success">Git y GitHub</span>
-                    </p>
+                <div class="hero-info">
+                    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Hoja de vida · Desarrollador Full Stack</p>
+                    <h1>Jorge Herrera</h1>
+                    <p class="role">Estudiante de Ingeniería de Sistemas &amp; Desarrollador Full Stack</p>
+                    <p class="tagline">Construyo interfaces accesibles y sistemas web completos con foco en datos, calidad y experiencia de usuario.</p>
 
-                    <p>
-                        <span class="badge text-bg-secondary">Trabajo en equipo</span>
-                        <span class="badge text-bg-secondary">Comunicación</span>
-                        <span class="badge text-bg-secondary">Responsabilidad</span>
-                    </p>
-
-                </section>
-
-            </div>
-
-            <div class="col-md-8">
-
-                <section class="seccion">
-                    <h2>Perfil profesional</h2>
-                    <p>
-                        Soy estudiante de Ingeniería de Sistemas en formación en la Universidad Popular del Cesar,
-                        interesado en el desarrollo de software y en aprender nuevas tecnologías.
-                        Tengo interés en fortalecer mis conocimientos mediante proyectos académicos,
-                        trabajo en equipo y la búsqueda de soluciones a diferentes problemas.
-                    </p>
-                </section>
-
-                <section class="seccion">
-                    <h2>Formación académica</h2>
-                    <h3>Bachillerato</h3>
-                    <p>I.E.D Antonio Bruges Carmona (2017 - 2022)</p>
-                    <h3>Ingeniería de Sistemas</h3>
-                    <p>Universidad Popular del Cesar (2024 - Actualmente)</p>
-                </section>
-
-
-                <section class="seccion">
-                    <h2>Proyectos académicos</h2>
-                    <p>Participación en proyectos llevados a Exposoftware</p>
-                    <ul>
-                        <li>
-                            <strong>StockFlow:</strong>
-                            Sistema de gestión comercial con inteligencia
-                            artificial para PYMEs.
-                        </li>
-
-                        <p>
-                            <strong>Tecnologías:</strong>
-                            Java, HTML, CSS.
-                        </p>
-
-                        <p>
-                            <strong>Repositorio:</strong>
-                            <a href="https://github.com/ddturizo-eng/Stockflow.git" target="_blank">GitHub</a>
-                        </p>
-
-
-                        <li>
-                            <strong>ABIS-UPC:</strong>
-                            Sistema de identificación biométrica para
-                            automatizar procesos electorales en la Universidad
-                            Popular del Cesar.
-                        </li>
-
-                        <p>
-                            <strong>Tecnologías:</strong>
-                            Java 21, Python 3.11, Oracle XE, C# .NET, Node.js, MIT
-                        </p>
-
-                        <p>
-                            <strong>Repositorio:</strong>
-                            <a href="https://github.com/ddturizo-eng/abis-upc.git" target="_blank">GitHub</a>
-                        </p>
-
+                    <ul class="contact-list" aria-label="Datos de contacto">
+                        <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Valledupar, Cesar · Colombia</li>
+                        <li><a href="mailto:jorgeherrerag30@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i> jorgeherrerag30@gmail.com</a></li>
+                        <li><a href="tel:+573046729935"><i class="bi bi-phone" aria-hidden="true"></i> 304 672 9935</a></li>
                     </ul>
-
-                </section>
-
+                </div>
             </div>
 
+            <div class="hero-band">
+                <div class="band-intro">
+                    <span class="band-kicker">En resumen</span>
+                    <p>Desarrollo full stack con énfasis en accesibilidad, datos y calidad.</p>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">3</span>
+                    <span class="stat-label">Proyectos destacados</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">4</span>
+                    <span class="stat-label">Módulos desarrollados</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">AA</span>
+                    <span class="stat-label">Accesibilidad WCAG 2.2</span>
+                </div>
+            </div>
+        </header>
+        <div class="cv-body">
+            <aside class="sidebar" aria-label="Información complementaria">
+                <section class="side-section reveal">
+                    <h2 class="side-title"><i class="bi bi-mortarboard" aria-hidden="true"></i> Educación</h2>
+                    <ol class="timeline">
+                        <li class="timeline-item">
+                            <h3>Ingeniería de Sistemas</h3>
+                            <p class="timeline-org">Universidad Popular del Cesar</p>
+                            <p class="timeline-meta">2024 — Presente</p>
+                        </li>
+                        <li class="timeline-item">
+                            <h3>Bachillerato Académico</h3>
+                            <p class="timeline-org">I.E.D. Antonio Bruges Carmona</p>
+                            <p class="timeline-meta">2017 — 2022</p>
+                        </li>
+                    </ol>
+                </section>
+
+                <section class="side-section reveal">
+                    <h2 class="side-title"><i class="bi bi-code-slash" aria-hidden="true"></i> Tecnologías</h2>
+                    <div class="skill-group">
+                        <p class="skill-group-label">Frontend</p>
+                        <ul class="chips">
+                            <li class="chip chip-blue">Next.js 16</li>
+                            <li class="chip chip-blue">React 19</li>
+                            <li class="chip chip-blue">TypeScript</li>
+                            <li class="chip chip-blue">JavaScript</li>
+                            <li class="chip chip-blue">Tailwind CSS v4</li>
+                            <li class="chip chip-blue">HTML5</li>
+                            <li class="chip chip-blue">CSS3</li>
+                            <li class="chip chip-blue">Bootstrap</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <p class="skill-group-label">Backend y datos</p>
+                        <ul class="chips">
+                            <li class="chip">NestJS</li>
+                            <li class="chip">Java</li>
+                            <li class="chip">Python</li>
+                            <li class="chip">SQL</li>
+                            <li class="chip">PostgreSQL</li>
+                            <li class="chip">Prisma</li>
+                            <li class="chip">APIs REST</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <p class="skill-group-label">Herramientas</p>
+                        <ul class="chips">
+                            <li class="chip">Git</li>
+                            <li class="chip">GitHub</li>
+                            <li class="chip">Docker</li>
+                            <li class="chip">CI/CD</li>
+                            <li class="chip">Linux</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group">
+                        <p class="skill-group-label">Dominio</p>
+                        <ul class="chips">
+                            <li class="chip chip-cyan">Biometría</li>
+                            <li class="chip chip-cyan">OCR</li>
+                            <li class="chip chip-cyan">WCAG 2.2 AA</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="side-section reveal">
+                    <h2 class="side-title"><i class="bi bi-people" aria-hidden="true"></i> Competencias</h2>
+                    <ul class="check-list">
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Trabajo en equipo</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Metodologías ágiles (Scrum)</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Resolución de problemas</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Comunicación técnica</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Atención al detalle</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Aprendizaje continuo</li>
+                    </ul>
+                </section>
+
+                <section class="side-section reveal">
+                    <h2 class="side-title"><i class="bi bi-lightbulb" aria-hidden="true"></i> Enfoque</h2>
+                    <ul class="check-list">
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Identidad digital y biometría</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Accesibilidad e inclusión</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Sistemas de diseño</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> IA aplicada a procesos documentales</li>
+                    </ul>
+                </section>
+            </aside>
+
+            <main class="main-content">
+                <section class="block reveal" aria-labelledby="titulo-perfil">
+                    <div class="section-head">
+                        <span class="section-index" aria-hidden="true">01</span>
+                        <h2 id="titulo-perfil" class="section-title">Perfil profesional</h2>
+                    </div>
+                    <p class="lead">
+                        Estudiante de Ingeniería de Sistemas y desarrollador full stack con experiencia práctica construyendo aplicaciones web y sistemas de información. Trabajo con Next.js, React, TypeScript y NestJS, con bases sólidas en Java, SQL y PostgreSQL, aplicando buenas prácticas de accesibilidad (WCAG 2.2 AA), APIs REST, pruebas y documentación técnica.
+                    </p>
+                    <p class="lead">
+                        Me interesa el desarrollo de productos completos: desde interfaces claras y usables hasta servicios backend bien modelados. Disfruto convertir requisitos complejos en soluciones ordenadas y verificables, colaborando en equipos ágiles y con revisiones de código constantes.
+                    </p>
+                </section>
+                <section class="block reveal" aria-labelledby="titulo-experiencia">
+                    <div class="section-head">
+                        <span class="section-index" aria-hidden="true">02</span>
+                        <h2 id="titulo-experiencia" class="section-title">Experiencia y contribuciones</h2>
+                    </div>
+
+                    <article class="exp-card">
+                        <header class="exp-head">
+                            <div>
+                                <h3 class="exp-role">Desarrollador Full Stack</h3>
+                                <p class="exp-org">Averyn · Plataforma institucional multi-tenant</p>
+                            </div>
+                            <span class="badge-period"><i class="bi bi-calendar3" aria-hidden="true"></i> 2026</span>
+                        </header>
+                        <p class="exp-summary">
+                            Plataforma de identidad digital, biometría, procesamiento documental y control de acceso: frontend en Next.js, core en NestJS y microservicios biométricos en Python. Participé en el diseño e implementación de módulos completos, sus pruebas y su documentación.
+                        </p>
+
+                        <div class="contrib-grid">
+                            <div class="contrib">
+                                <h4><i class="bi bi-person-badge" aria-hidden="true"></i> Identidad y documentos</h4>
+                                <p>Listado de personas con búsqueda, filtros y paginación sincronizada con la URL; alta con validación y permisos por ruta; detalle de persona y gestión de documentos de identidad con auditoría de escrituras.</p>
+                                <p class="contrib-ref">AVY-009 · AVY-011 · AVY-012</p>
+                            </div>
+                            <div class="contrib">
+                                <h4><i class="bi bi-fingerprint" aria-hidden="true"></i> Accesos y eventos</h4>
+                                <p>Invitados con QR de un solo uso, bitácora de accesos con paginación por cursor, ocupación en vivo, reporte de asistencia y agregados en la ficha de la persona.</p>
+                                <p class="contrib-ref">AVY-047 · AVY-050</p>
+                            </div>
+                            <div class="contrib">
+                                <h4><i class="bi bi-shield-lock" aria-hidden="true"></i> Autenticación</h4>
+                                <p>Pantallas y flujos de recuperación de contraseña de un solo uso y verificación de correo, alineados con los contratos de la API y los estados de error del sistema.</p>
+                                <p class="contrib-ref">S3-04</p>
+                            </div>
+                            <div class="contrib">
+                                <h4><i class="bi bi-vector-pen" aria-hidden="true"></i> Diseño y calidad</h4>
+                                <p>Ajustes de contraste y desborde de alertas en el design system Horizonte y auditorías de accesibilidad con axe-core y soporte a <span class="mono-inline">prefers-reduced-motion</span>.</p>
+                                <p class="contrib-ref">Horizonte · WCAG 2.2 AA</p>
+                            </div>
+                        </div>
+
+                        <ul class="chips chips-stack" aria-label="Tecnologías usadas en Averyn">
+                            <li class="chip chip-blue">Next.js 16</li>
+                            <li class="chip chip-blue">React 19</li>
+                            <li class="chip chip-blue">TypeScript</li>
+                            <li class="chip chip-blue">Tailwind CSS v4</li>
+                            <li class="chip">NestJS</li>
+                            <li class="chip">Prisma</li>
+                            <li class="chip">PostgreSQL</li>
+                            <li class="chip">Python</li>
+                            <li class="chip">Docker</li>
+                            <li class="chip">Git</li>
+                        </ul>
+                    </article>
+                </section>
+                <section class="block reveal" aria-labelledby="titulo-proyectos">
+                    <div class="section-head">
+                        <span class="section-index" aria-hidden="true">03</span>
+                        <h2 id="titulo-proyectos" class="section-title">Proyectos destacados</h2>
+                    </div>
+
+                    <article class="project project-featured">
+                        <div class="project-visual" aria-hidden="true">
+                            <svg viewBox="0 0 420 260" preserveAspectRatio="xMidYMax slice" focusable="false">
+                                <g fill="none" stroke="currentColor" stroke-width="1">
+                                    <circle cx="330" cy="300" r="90" opacity=".6"/>
+                                    <circle cx="330" cy="300" r="140" opacity=".45"/>
+                                    <circle cx="330" cy="300" r="190" opacity=".32"/>
+                                    <circle cx="330" cy="300" r="240" opacity=".22"/>
+                                    <circle cx="330" cy="300" r="290" opacity=".14"/>
+                                </g>
+                            </svg>
+                            <div class="visual-top">
+                                <span class="visual-mark">AV</span>
+                                <span class="visual-tag">Horizonte</span>
+                            </div>
+                            <div class="visual-bottom">
+                                <p class="visual-name">Averyn</p>
+                                <p class="visual-sub">Identidad · Documentos · Accesos</p>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-top">
+                                <span class="project-kicker">Plataforma multi-tenant</span>
+                                <span class="badge-featured"><i class="bi bi-stars" aria-hidden="true"></i> Destacado</span>
+                            </div>
+                            <h3 class="project-title">Averyn</h3>
+                            <p>Plataforma institucional para identidad digital, biometría, procesamiento documental (OCR) y control de acceso. Contribuí en los módulos de identidad, documentos, accesos y recuperación de cuenta, sobre un design system propio con accesibilidad verificada.</p>
+                            <ul class="chips" aria-label="Tecnologías de Averyn">
+                                <li class="chip chip-blue">Next.js</li>
+                                <li class="chip chip-blue">React</li>
+                                <li class="chip chip-blue">TypeScript</li>
+                                <li class="chip">NestJS</li>
+                                <li class="chip">PostgreSQL</li>
+                                <li class="chip">Prisma</li>
+                                <li class="chip">Python</li>
+                            </ul>
+                            <p class="project-modules"><span>Módulos:</span> Identidad · Documentos · Accesos · Autenticación · Design System</p>
+                        </div>
+                    </article>
+
+                    <div class="project-grid">
+                        <article class="project">
+                            <figure class="project-media">
+                                <img src="img/proyectos/abis-upc.png" alt="Equipo de ABIS-UPC en la XXII Feria Tecnológica ExpoSoftware" loading="lazy">
+                            </figure>
+                            <div class="project-body">
+                                <div class="project-top">
+                                    <span class="project-kicker">Biometría y elecciones</span>
+                                    <a class="project-link" href="https://github.com/ddturizo-eng/abis-upc.git" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio de ABIS-UPC en GitHub">
+                                        <i class="bi bi-github" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <h3 class="project-title">ABIS-UPC</h3>
+                                <p>Sistema de identificación biométrica diseñado para automatizar y asegurar los procesos electorales universitarios.</p>
+                                <ul class="chips" aria-label="Tecnologías de ABIS-UPC">
+                                    <li class="chip chip-blue">Java</li>
+                                    <li class="chip chip-blue">SQL</li>
+                                    <li class="chip chip-cyan">Biometría</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="project">
+                            <figure class="project-media">
+                                <img src="img/proyectos/stockflow.png" alt="Equipo de StockFlow en la XXII Feria Tecnológica ExpoSoftware" loading="lazy">
+                            </figure>
+                            <div class="project-body">
+                                <div class="project-top">
+                                    <span class="project-kicker">Gestión comercial · IA</span>
+                                    <a class="project-link" href="https://github.com/ddturizo-eng/Stockflow.git" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio de StockFlow en GitHub">
+                                        <i class="bi bi-github" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                <h3 class="project-title">StockFlow</h3>
+                                <p>Plataforma de gestión comercial que integra inteligencia artificial para optimizar los procesos de las PYMEs.</p>
+                                <ul class="chips" aria-label="Tecnologías de StockFlow">
+                                    <li class="chip chip-blue">Java</li>
+                                    <li class="chip chip-blue">SQL</li>
+                                    <li class="chip chip-cyan">IA</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p class="projects-note"><i class="bi bi-easel2" aria-hidden="true"></i> ABIS-UPC y StockFlow fueron presentados en la XXII Feria Tecnológica ExpoSoftware.</p>
+                </section>
+            </main>
         </div>
 
-        <footer>
-            <p>&copy; 2026 Jorge Herrera. Todos los derechos reservados.</p>
+        <footer class="cv-footer">
+            <p><span class="mono-inline">JH</span> · Jorge Herrera — Hoja de vida · Valledupar, Colombia</p>
+            <p class="footer-note">Diseño inspirado en <strong>Horizonte</strong>, el sistema visual de Averyn · Actualizado en 2026</p>
         </footer>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
