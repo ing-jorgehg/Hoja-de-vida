@@ -664,6 +664,12 @@ html[data-theme="oscuro"] .sidebar { background: var(--surface-2); }
     text-transform: uppercase;
     color: var(--blue-strong);
 }
+.project-badge-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    flex-shrink: 0;
+}
 .badge-featured {
     display: inline-flex;
     align-items: center;
